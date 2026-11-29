@@ -10,7 +10,9 @@ the original file — byte for byte.
 
 [English](#english) · [中文](#中文)
 
-![demo](demo-video/optical-ferry-demo.mp4)
+![demo](demo-video/optical-ferry-demo-en.mp4)
+
+**Demo video:** [English](demo-video/optical-ferry-demo-en.mp4) · [中文](demo-video/optical-ferry-demo-zh.mp4)
 
 </div>
 

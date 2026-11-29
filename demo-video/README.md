@@ -1,9 +1,13 @@
 # Demo video
 
-`optical-ferry-demo.mp4` is a 72-second animated explainer of how this tool
-works (Three.js, rendered headless with Chrome + ffmpeg). Everything on screen
-is **synthetic sample data** — the QR codes, chunk labels and hash are random
-placeholders, not any real file.
+A 72-second animated explainer of how this tool works (Three.js, rendered
+headless with Chrome + ffmpeg), with voice-over:
+
+- `optical-ferry-demo-en.mp4` — English
+- `optical-ferry-demo-zh.mp4` — 中文
+
+Everything on screen is **synthetic sample data** — the QR codes, chunk labels
+and hash are random placeholders, not any real file.
 
 ## Rebuild it
 

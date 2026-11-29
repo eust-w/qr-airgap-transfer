@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qr-airgap-transfer"
+version = "0.1.0"
+description = "Move files across an air gap with QR-code video: encode on one machine, film the screen, decode on another."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "segno>=1.5",
+    "zxing-cpp>=2.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+qrairgap = "qrairgap.cli:main"
+
+[tool.setuptools]
+packages = ["qrairgap"]

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>光学摆渡</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;background:#000;overflow:hidden;width:1920px;height:1080px}
+  #stage{position:absolute;inset:0}
+  .ov{position:absolute;pointer-events:none;color:#eaf6ff;opacity:0;
+      font-family:"PingFang SC","Helvetica Neue","Hiragino Sans GB",sans-serif;
+      text-shadow:0 0 18px rgba(0,229,255,.55),0 0 2px #000}
+  #hero{left:0;right:0;top:350px;text-align:center}
+  #hero h1{margin:0;font-size:112px;letter-spacing:.26em;font-weight:700;padding-left:.26em;
+      background:linear-gradient(90deg,#00e5ff,#ffffff 50%,#ff3df2);-webkit-background-clip:text;
+      color:transparent;text-shadow:none;filter:drop-shadow(0 0 24px rgba(0,229,255,.55))}
+  #hero p{margin:26px 0 0;font-size:32px;letter-spacing:.22em;color:#bfe9ff}
+  #hero small{display:block;margin-top:14px;font-size:20px;letter-spacing:.5em;color:#6fb8d6}
+  #cap{left:0;right:0;bottom:96px;text-align:center;font-size:44px;font-weight:500;letter-spacing:.06em}
+  #cap span{background:rgba(2,8,16,.58);padding:14px 38px;border-radius:16px;
+      border:1px solid rgba(0,229,255,.28)}
+  #chap{left:76px;top:64px;font-size:24px;letter-spacing:.34em;color:#7fdcff}
+  #chap b{font-size:70px;display:block;letter-spacing:.04em;color:#fff;margin-top:4px}
+  #note{right:56px;top:56px;font-size:19px;letter-spacing:.22em;color:#ffb3f7}
+  #tag{left:76px;bottom:46px;font-size:17px;letter-spacing:.34em;color:#5aa9c9}
+  #hud{right:56px;bottom:46px;font-size:17px;letter-spacing:.2em;color:#5aa9c9;font-variant-numeric:tabular-nums}
+  #end{left:0;right:0;top:215px;height:560px;text-align:center;padding-top:40px;box-sizing:border-box;
+       background:radial-gradient(ellipse 52% 50% at 50% 50%,rgba(2,6,14,.82) 0%,rgba(2,6,14,.5) 55%,rgba(2,6,14,0) 100%)}
+  #end div{font-size:84px;font-weight:700;letter-spacing:.16em;margin:30px 0;opacity:0;padding-left:.16em}
+  #end i{font-style:normal;color:#00e5ff;margin-right:.4em}
+  #fade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="ov" id="hero"><h1>光学摆渡</h1><p>用二维码视频，在隔离机器之间传文件</p><small>OPTICAL AIR-GAP TRANSFER</small></div>
+<div class="ov" id="chap"><span id="chapN"></span><b id="chapT"></b></div>
+<div class="ov" id="cap"><span id="capT"></span></div>
+<div class="ov" id="end">
+  <div id="e1"><i>01</i>逐片校验</div>
+  <div id="e2"><i>02</i>冗余补缺</div>
+  <div id="e3"><i>03</i>端到端哈希</div>
+</div>
+<div class="ov" id="note">示意数据 · 非真实内容</div>
+<div class="ov" id="tag">OPTICAL AIR-GAP TRANSFER</div>
+<div class="ov" id="hud"></div>
+<div id="fade"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/",
+  "qrcode": "./node_modules/qrcode-generator/dist/qrcode.mjs"
+} }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

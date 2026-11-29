@@ -437,6 +437,18 @@ document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-CN';
 document.querySelector('#hero h1').textContent = T.title;
 document.querySelector('#hero p').textContent = T.sub;
 $('note').textContent = T.note;
+(() => {
+  const unit = 'github.com/eust-w/qr-airgap-transfer';
+  const row = (unit + ' · ').repeat(11);
+  const wm = $('wm');
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('div');
+    d.className = 'wmrow';
+    d.textContent = row;
+    d.style.marginLeft = (i % 2 ? -130 : 0) + 'px'; // brick offset
+    wm.appendChild(d);
+  }
+})();
 ['e1', 'e2', 'e3'].forEach((id, i) => { $(id).innerHTML = `<i>0${i + 1}</i>${T.end[i]}`; });
 if (LANG === 'en') {
   document.querySelector('#hero h1').style.letterSpacing = '.16em';
@@ -453,7 +465,8 @@ function overlay(t) {
   let ho = 0;
   CHAPS.forEach(([a, n, s], i) => { const b = a + 3.2; const o = win(t, a, b, 0.5); if (o > ho) { ho = o; $('chapN').textContent = `CHAPTER ${n}`; $('chapT').textContent = s; } });
   $('chap').style.opacity = ho;
-  $('note').style.opacity = 0.75 * sm(0.4, 1.2, t); $('tag').style.opacity = 0.7 * sm(0.4, 1.2, t);
+  $('note').style.opacity = 0.75 * sm(0.4, 1.2, t);
+  $('wm').style.opacity = 0.075 * sm(0.4, 1.3, t);
   const hudv = $('hud'); hudv.style.opacity = 0.7 * sm(0.4, 1.2, t);
   const mm = Math.floor(t / 60), ss = Math.floor(t % 60), ff = Math.floor((t % 1) * 30);
   hudv.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}:${String(ff).padStart(2, '0')}`;
@@ -462,6 +475,7 @@ function overlay(t) {
     const e = $(id); const o = sm(a, a + 0.8, t); e.style.opacity = o; e.style.transform = `translateY(${(1 - o) * 26}px)`;
     e.style.textShadow = `0 0 ${18 + 22 * o}px rgba(0,229,255,${0.4 + 0.4 * o})`;
   });
+  $('endcredit').style.opacity = sm(68.4, 69.6, t) * (1 - sm(70.4, 71.4, t));
   $('fade').style.opacity = clamp(1 - sm(0, 1.3, t) + sm(70.7, 72, t));
 }
 

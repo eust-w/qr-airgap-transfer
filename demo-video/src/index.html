@@ -22,18 +22,32 @@
   #chap{left:76px;top:64px;font-size:24px;letter-spacing:.34em;color:#7fdcff}
   #chap b{font-size:70px;display:block;letter-spacing:.04em;color:#fff;margin-top:4px}
   #note{right:56px;top:56px;font-size:19px;letter-spacing:.22em;color:#ffb3f7}
-  #tag{left:76px;bottom:46px;font-size:17px;letter-spacing:.34em;color:#5aa9c9}
+  #tag{left:76px;bottom:46px;font-size:20px;letter-spacing:.04em;color:#7fc9e6;
+       font-family:ui-monospace,Menlo,"SF Mono",monospace;
+       text-shadow:0 0 12px rgba(0,229,255,.5),0 0 2px #000}
+  #wm{left:-600px;right:-600px;top:-450px;bottom:-450px;display:flex;flex-direction:column;
+      justify-content:center;gap:92px;transform:rotate(-30deg);transform-origin:center;overflow:hidden}
+  .wmrow{white-space:nowrap;text-align:center;font-family:ui-monospace,Menlo,"SF Mono",monospace;
+      font-size:38px;font-weight:600;letter-spacing:.05em;color:#9fdcf4;
+      text-shadow:0 0 12px rgba(0,229,255,.4)}
   #hud{right:56px;bottom:46px;font-size:17px;letter-spacing:.2em;color:#5aa9c9;font-variant-numeric:tabular-nums}
   #end{left:0;right:0;top:215px;height:560px;text-align:center;padding-top:40px;box-sizing:border-box;
        background:radial-gradient(ellipse 52% 50% at 50% 50%,rgba(2,6,14,.82) 0%,rgba(2,6,14,.5) 55%,rgba(2,6,14,0) 100%)}
   #end div{font-size:84px;font-weight:700;letter-spacing:.16em;margin:30px 0;opacity:0;padding-left:.16em}
   #end i{font-style:normal;color:#00e5ff;margin-right:.4em}
+  #hero .repo{margin-top:30px;font-family:ui-monospace,Menlo,"SF Mono",monospace;font-size:27px;
+      letter-spacing:.06em;color:#8fd6f0;text-shadow:0 0 14px rgba(0,229,255,.55)}
+  #hero .repo b{color:#fff;font-weight:600}
+  #endcredit{left:0;right:0;top:700px;text-align:center;font-family:ui-monospace,Menlo,"SF Mono",monospace;
+      font-size:30px;letter-spacing:.08em;color:#8fd6f0;text-shadow:0 0 16px rgba(0,229,255,.55)}
+  #endcredit b{color:#fff;font-weight:600}
   #fade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="stage"></div>
-<div class="ov" id="hero"><h1>光学摆渡</h1><p>用二维码视频，在隔离机器之间传文件</p><small>OPTICAL AIR-GAP TRANSFER</small></div>
+<div class="ov" id="wm"></div>
+<div class="ov" id="hero"><h1>光学摆渡</h1><p>用二维码视频，在隔离机器之间传文件</p><small>OPTICAL AIR-GAP TRANSFER</small><div class="repo"><b>github.com/eust-w/qr-airgap-transfer</b>　·　by eust-w</div></div>
 <div class="ov" id="chap"><span id="chapN"></span><b id="chapT"></b></div>
 <div class="ov" id="cap"><span id="capT"></span></div>
 <div class="ov" id="end">
@@ -41,8 +55,9 @@
   <div id="e2"><i>02</i>冗余补缺</div>
   <div id="e3"><i>03</i>端到端哈希</div>
 </div>
+<div class="ov" id="endcredit"><b>github.com/eust-w/qr-airgap-transfer</b>　·　by eust-w</div>
 <div class="ov" id="note">示意数据 · 非真实内容</div>
-<div class="ov" id="tag">OPTICAL AIR-GAP TRANSFER</div>
+<div class="ov" id="tag"></div>
 <div class="ov" id="hud"></div>
 <div id="fade"></div>
 

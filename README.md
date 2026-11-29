@@ -33,15 +33,15 @@ qrairgap decode recording.mp4 -o report.zip     # on the other side
 
 ## ✨ Why this one
 
-|   |   |
-|---|---|
-| 🎥 **Built for real cameras** | Shaky hands, blur, moiré, missed frames, a recording that starts halfway through: all expected, all handled. |
-| 🧩 **Every chunk checks itself** | Each QR code carries its own index and CRC-32. A misread frame is dropped; it can never corrupt the output. |
-| 🔁 **Gaps heal themselves** | Chunks repeat across passes. Still missing some? Film again and decode all recordings together. |
-| 🧾 **It tells you what is missing** | No guessing: `Incomplete: 238/250 chunks, 12 missing: 101-112`. |
-| 🔒 **End-to-end proof** | The encoder prints the file's SHA-256; the decoder verifies it. |
-| ⚡ **Fast decoding** | Parallel across CPU cores, and it stops the moment the last chunk arrives. |
-| 🪶 **Small and auditable** | About 350 lines of Python and a one-line wire format you can read in a minute. |
+<table>
+<tr><td width="34%">🎥 <b>Built for real cameras</b></td><td>Shaky hands, blur, moiré, missed frames, a recording that starts halfway through: all expected, all handled.</td></tr>
+<tr><td width="34%">🧩 <b>Every chunk checks itself</b></td><td>Each QR code carries its own index and CRC-32. A misread frame is dropped; it can never corrupt the output.</td></tr>
+<tr><td width="34%">🔁 <b>Gaps heal themselves</b></td><td>Chunks repeat across passes. Still missing some? Film again and decode all recordings together.</td></tr>
+<tr><td width="34%">🧾 <b>It tells you what is missing</b></td><td>No guessing: <code>Incomplete: 238/250 chunks, 12 missing: 101-112</code>.</td></tr>
+<tr><td width="34%">🔒 <b>End-to-end proof</b></td><td>The encoder prints the file's SHA-256; the decoder verifies it.</td></tr>
+<tr><td width="34%">⚡ <b>Fast decoding</b></td><td>Parallel across CPU cores, and it stops the moment the last chunk arrives.</td></tr>
+<tr><td width="34%">🪶 <b>Small and auditable</b></td><td>About 350 lines of Python and a one-line wire format you can read in a minute.</td></tr>
+</table>
 
 ## 🚀 Quick start
 
@@ -81,15 +81,17 @@ qrairgap decode pass1.mp4 pass2.mp4 -o report.zip
 ## 🔬 How it works
 
 ```mermaid
-flowchart LR
-    A[📄 File] -->|split| B[🧩 Chunks]
-    B -->|index + CRC-32 + Base64| C[▦ QR codes]
-    C -->|10 per second, looped| D[🖥️ Screen]
-    D -.->|light only| E[📷 Camera]
-    E -->|scan every frame| F{CRC ok?}
-    F -->|no| G[🗑️ dropped]
-    F -->|yes| H[🗂️ ordered by index]
-    H -->|SHA-256| I[✅ Same file]
+flowchart TB
+    subgraph S["🖥️ Sender (isolated machine)"]
+        direction LR
+        A["📄 File"] -->|split| B["🧩 Chunks"] -->|"index + CRC-32"| C["▦ QR codes"] -->|"10 per second"| D["Screen"]
+    end
+    subgraph R["📷 Receiver"]
+        direction LR
+        E["Camera"] -->|"every frame"| F{"CRC ok?"} -->|yes| H["🗂️ Order by index"] -->|"SHA-256"| I["✅ Same file"]
+        F -.->|no| G["🗑️ Dropped"]
+    end
+    S -.->|"light only"| R
 ```
 
 Each QR code holds one line of text:

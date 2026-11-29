@@ -13,7 +13,8 @@ dependencies = [
     "numpy",
     "opencv-python-headless",
     "segno>=1.5",
-    "zxing-cpp>=2.2",
+    "zxing-cpp>=2.2,<2.3; python_version < '3.10'",
+    "zxing-cpp>=2.2; python_version >= '3.10'",
 ]
 
 [project.optional-dependencies]

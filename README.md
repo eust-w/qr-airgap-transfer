@@ -17,6 +17,8 @@ No network. No cable. No USB stick. Just light.
 
 [Quick start](#-quick-start) · [How it works](#-how-it-works) · [Capture guide](#-capture-guide) · [FAQ](#-faq) · [Demo video](#-demo-video)
 
+**🤖 Nothing to install — hand your coding agent [one prompt on each side](#-use-it-with-an-ai-agent-no-install) and it does the rest.**
+
 </div>
 
 ---

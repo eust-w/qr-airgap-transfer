@@ -78,6 +78,21 @@ Missed a few chunks? Record another pass and feed every recording in at once:
 qrairgap decode pass1.mp4 pass2.mp4 -o report.zip
 ```
 
+## 🤖 Use it with an AI agent (no install)
+
+Don't want to install anything? Hand a coding agent **one prompt on each side**.
+The agent fetches a single script ([`standalone/qrairgap.py`](standalone/qrairgap.py))
+and runs the encode or decode for you, end to end.
+
+| Side | Prompt |
+|---|---|
+| 🖥️ Sending machine | [`prompts/sender.md`](prompts/sender.md) |
+| 📷 Receiving machine | [`prompts/receiver.md`](prompts/receiver.md) |
+
+Point each prompt at your file / your recording, paste it into the agent
+(Claude Code, Cursor, …), and let it drive. Nothing to install as an app.
+
+
 ## 🔬 How it works
 
 ```mermaid

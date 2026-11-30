@@ -74,6 +74,20 @@ SHA-256 MATCH
 qrairgap decode pass1.mp4 pass2.mp4 -o report.zip
 ```
 
+## 🤖 用 AI agent 来跑（免安装）
+
+不想装任何东西？**两端各发一个提示词给编码 agent 即可**。agent 会自己下载一个脚本
+（[`standalone/qrairgap.py`](standalone/qrairgap.py)），替你把编码或解码从头跑到尾。
+
+| 端 | 提示词 |
+|---|---|
+| 🖥️ 发送端 | [`prompts/sender.zh-CN.md`](prompts/sender.zh-CN.md) |
+| 📷 接收端 | [`prompts/receiver.zh-CN.md`](prompts/receiver.zh-CN.md) |
+
+把提示词里的路径换成你的文件 / 录像，整段贴给 agent（Claude Code、Cursor 等），
+让它自己跑。不用把它当应用安装。
+
+
 ## 🔬 工作原理
 
 ```mermaid

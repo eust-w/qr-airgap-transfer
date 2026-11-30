@@ -107,7 +107,7 @@ QR-code video that I will film with a camera. Please:
 ```
 </details>
 
-<details>
+<details open>
 <summary>📷 <b>On the receiving machine</b> — paste this (set your recording path)</summary>
 
 ```text

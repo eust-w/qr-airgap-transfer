@@ -101,7 +101,7 @@ qrairgap decode pass1.mp4 pass2.mp4 -o report.zip
 ```
 </details>
 
-<details>
+<details open>
 <summary>📷 <b>接收端</b>——整段贴给 agent（填上你的录像路径）</summary>
 
 ```text

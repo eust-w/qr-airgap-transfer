@@ -82,17 +82,55 @@ qrairgap decode pass1.mp4 pass2.mp4 -o report.zip
 
 ## 🤖 Use it with an AI agent (no install)
 
-Don't want to install anything? Hand a coding agent **one prompt on each side**.
-The agent fetches a single script ([`standalone/qrairgap.py`](standalone/qrairgap.py))
-and runs the encode or decode for you, end to end.
+Nothing to install — hand a coding agent (Claude Code, Cursor, …) **one prompt
+on each side**. It fetches a single script
+([`standalone/qrairgap.py`](standalone/qrairgap.py)) and runs the encode or
+decode for you, end to end.
 
-| Side | Prompt |
-|---|---|
-| 🖥️ Sending machine | [`prompts/sender.md`](prompts/sender.md) |
-| 📷 Receiving machine | [`prompts/receiver.md`](prompts/receiver.md) |
+<details open>
+<summary>🖥️ <b>On the sending machine</b> — paste this (set your file path)</summary>
 
-Point each prompt at your file / your recording, paste it into the agent
-(Claude Code, Cursor, …), and let it drive. Nothing to install as an app.
+```text
+I want to move a file I own off this machine optically, by displaying it as a
+QR-code video that I will film with a camera. Please:
+
+1. Get the single-file tool. If this machine is online:
+       curl -fsSL https://raw.githubusercontent.com/eust-w/qr-airgap-transfer/main/standalone/qrairgap.py -o qrairgap.py
+   If it is offline, tell me and I will copy qrairgap.py over; wait for it.
+2. Make sure its dependencies are present (install only if missing):
+       pip install numpy opencv-python-headless segno zxing-cpp
+3. Encode my file (compress it first if it is large and not already compressed):
+       python qrairgap.py encode "PATH/TO/FILE" -o transfer.mp4
+4. Show me the SHA-256 it prints and the number of chunks, then tell me to play
+   transfer.mp4 full screen so I can film it. Do not open any network connection
+   other than the download in step 1.
+```
+</details>
+
+<details>
+<summary>📷 <b>On the receiving machine</b> — paste this (set your recording path)</summary>
+
+```text
+I filmed a QR-code video and want the original file back, verified. Please:
+
+1. Get the single-file tool (if online):
+       curl -fsSL https://raw.githubusercontent.com/eust-w/qr-airgap-transfer/main/standalone/qrairgap.py -o qrairgap.py
+   If offline, tell me and wait while I copy qrairgap.py over.
+2. Install dependencies if missing:
+       pip install numpy opencv-python-headless segno zxing-cpp
+3. Decode my recording:
+       python qrairgap.py decode "PATH/TO/RECORDING.mp4" -o recovered.out
+   If I gave you a SHA-256, add:  --sha256 <that hash>
+4. If it reports missing chunks, tell me the exact missing ranges and that I
+   should film another pass. When I give you a second recording, decode them
+   together:
+       python qrairgap.py decode first.mp4 second.mp4 -o recovered.out
+5. When it says SHA-256 MATCH (or all chunks are present), tell me the output
+   path and the detected file type, and rename it with the right extension.
+```
+</details>
+
+Prompts also live in [`prompts/`](prompts/) (with 中文 versions) if you'd rather link to a file.
 
 
 ## 🔬 How it works

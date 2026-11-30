@@ -78,16 +78,52 @@ qrairgap decode pass1.mp4 pass2.mp4 -o report.zip
 
 ## 🤖 用 AI agent 来跑（免安装）
 
-不想装任何东西？**两端各发一个提示词给编码 agent 即可**。agent 会自己下载一个脚本
-（[`standalone/qrairgap.py`](standalone/qrairgap.py)），替你把编码或解码从头跑到尾。
+不用装任何东西——**两端各发一个提示词给编码 agent**（Claude Code、Cursor 等）。
+它会自己下载一个脚本（[`standalone/qrairgap.py`](standalone/qrairgap.py)），
+替你把编码或解码从头跑到尾。
 
-| 端 | 提示词 |
-|---|---|
-| 🖥️ 发送端 | [`prompts/sender.zh-CN.md`](prompts/sender.zh-CN.md) |
-| 📷 接收端 | [`prompts/receiver.zh-CN.md`](prompts/receiver.zh-CN.md) |
+<details open>
+<summary>🖥️ <b>发送端</b>——整段贴给 agent（填上你的文件路径）</summary>
 
-把提示词里的路径换成你的文件 / 录像，整段贴给 agent（Claude Code、Cursor 等），
-让它自己跑。不用把它当应用安装。
+```text
+我想把一个我自己有权处理的文件，用光学方式传出这台机器：把它显示成一段二维码视频，
+我会用摄像头拍下来。请你动手完成（运行命令、读输出、遇错就修），不要只告诉我步骤：
+
+1. 获取单文件工具。如果这台机器能联网：
+       curl -fsSL https://raw.githubusercontent.com/eust-w/qr-airgap-transfer/main/standalone/qrairgap.py -o qrairgap.py
+   如果离线，告诉我，我会把 qrairgap.py 拷过来，你等我。
+2. 确认依赖已安装（缺了才装）：
+       pip install numpy opencv-python-headless segno zxing-cpp
+3. 编码我的文件（如果文件大且未压缩，先压缩）：
+       python qrairgap.py encode "文件/路径" -o transfer.mp4
+4. 把它打印的 SHA-256 和分片数告诉我，然后提示我全屏播放 transfer.mp4 去拍。
+   除了第 1 步的下载，不要建立任何其他网络连接。
+```
+</details>
+
+<details>
+<summary>📷 <b>接收端</b>——整段贴给 agent（填上你的录像路径）</summary>
+
+```text
+我拍了一段二维码视频，想把原文件还原出来并校验。请你动手（运行命令、读输出、遇错就修）：
+
+1. 获取单文件工具（能联网时）：
+       curl -fsSL https://raw.githubusercontent.com/eust-w/qr-airgap-transfer/main/standalone/qrairgap.py -o qrairgap.py
+   离线就告诉我，等我把 qrairgap.py 拷过来。
+2. 缺依赖才安装：
+       pip install numpy opencv-python-headless segno zxing-cpp
+3. 解码我的录像：
+       python qrairgap.py decode "录像/路径.mp4" -o recovered.out
+   如果我给了 SHA-256，就加上：  --sha256 <那串哈希>
+4. 如果提示有分片缺失，把缺失的区间准确告诉我，让我再拍一轮。我给第二段录像后，
+   把它们一起解码：
+       python qrairgap.py decode first.mp4 second.mp4 -o recovered.out
+5. 出现 SHA-256 MATCH（或分片已收齐）后，告诉我输出路径和识别出的文件类型，
+   并按正确的扩展名重命名。
+```
+</details>
+
+提示词也放在 [`prompts/`](prompts/)（含中英文），想用文件链接的话也行。
 
 
 ## 🔬 工作原理
